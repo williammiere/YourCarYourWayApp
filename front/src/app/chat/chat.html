@@ -1,0 +1,41 @@
+<div class="chat-container">
+  <!-- Sélection de l'utilisateur -->
+  <div class="user-selection">
+    <h3>Sélectionnez votre utilisateur:</h3>
+    <div class="user-buttons">
+      <button 
+        *ngFor="let user of users; trackBy: trackByUserId" 
+        (click)="selectUser(user.id)"
+        [class.selected]="selectedUserId === user.id">
+        {{ user.name }}
+      </button>
+    </div>
+    <p *ngIf="currentUserName">Connecté en tant que: <strong>{{ currentUserName }}</strong></p>
+    <p *ngIf="users.length === 0" style="color: orange;">Chargement des utilisateurs...</p>
+  </div>
+
+  <!-- Zone de messages -->
+  <div class="messages">
+    <div class="message" *ngFor="let msg of messages; trackBy: trackByMessageId">
+      <span class="user" [class.current-user]="msg.senderName === currentUserName">
+        {{ msg.senderName }}:
+      </span> 
+      {{ msg.content }}
+      <span class="timestamp">{{ msg.createdAt | date:'short' }}</span>
+    </div>
+    <p *ngIf="messages.length === 0" style="color: #666; font-style: italic; text-align: center;">
+      Aucun message pour le moment...
+    </p>
+  </div>
+
+  <!-- Zone de saisie -->
+  <div class="input-area" *ngIf="selectedUserId">
+    <input 
+      type="text" 
+      [(ngModel)]="newMessage" 
+      (keyup.enter)="sendMessage()" 
+      placeholder="Tapez votre message ici..." 
+    />
+    <button (click)="sendMessage()">Envoyer</button>
+  </div>
+</div>

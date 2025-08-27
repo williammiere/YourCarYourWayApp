@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Test POC Chat",
+			"type": "shell",
+			"command": "echo 'Test de la POC Chat' && curl -s http://localhost:8080/api/users | jq . && echo 'Test réussi!'",
+			"group": "test"
+		}
+	]
+}
